@@ -55,5 +55,14 @@
       "Tải và phân tích ZIP VBook từ kho; chưa thực thi plugin.",
       "Giữ nguyên từ điển và bộ máy dịch."
     ]
+  },
+  "54": {
+    "version": "1.5.4",
+    "items": [
+      "Bổ sung bước đồng bộ nhật ký APK sang website sau khi xác minh phát hành trên hai máy chủ (cần cấu hình quyền GitHub).",
+      "Website hiển thị Version Code, SHA-256, trạng thái metadata hai máy chủ và cảnh báo sai khác.",
+      "Lưu lịch sử các bản được quan sát xác nhận; hiển thị thay đổi tích lũy khi bỏ qua bản trung gian.",
+      "Giữ nguyên từ điển, bộ máy dịch và các chức năng nguồn truyện của 1.5.3."
+    ]
   }
 }
