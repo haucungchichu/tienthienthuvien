@@ -1,0 +1,36 @@
+name: Website - Dong Bo APK Va Phat Hanh
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'changelog.json', 'sync-release.py', '.github/workflows/pages-release-sync.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare site and read public release metadata
+        run: |
+          mkdir -p _site
+          cp index.html changelog.json _site/
+          python3 sync-release.py _site/release.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
