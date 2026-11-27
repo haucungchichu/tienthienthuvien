@@ -1,0 +1,59 @@
+{
+  "47": {
+    "version": "1.4.7",
+    "items": [
+      "Bổ sung hệ thống phát hành APK qua R2 và tải Multipart; giới hạn thiết kế 512 MiB.",
+      "Tích hợp danh mục nguồn Đàm Đạo có xác minh chữ ký và quyền quản trị.",
+      "Hoàn thiện cấu trúc máy chủ chính và dự phòng, giữ dữ liệu tài khoản độc lập."
+    ]
+  },
+  "48": {
+    "version": "1.4.8",
+    "items": [
+      "Giữ tài khoản, tu vi và Google Drive trên máy chủ chính; dự phòng cho tải APK và danh mục.",
+      "Cải thiện kiểm tra phiên bản, tải tiếp và kiểm tra SHA-256.",
+      "Mở rộng một số quy tắc JSONPath/XPath của Legado."
+    ]
+  },
+  "49": {
+    "version": "1.4.9",
+    "items": [
+      "Cải thiện nhập và kiểm tra từng nguồn truyện độc lập.",
+      "Mở rộng danh sách xem trước kho nguồn.",
+      "Nhận diện metadata kho VBook; chưa chạy plugin."
+    ]
+  },
+  "50": {
+    "version": "1.5.0",
+    "items": [
+      "Mở rộng hỗ trợ Legado: GET/POST tĩnh, một số header, mã hóa UTF-8/GBK/GB18030.",
+      "Lưu kho nguồn và hỗ trợ quy tắc mục lục riêng.",
+      "Kiểm tra cấu trúc ZIP VBook cục bộ, chưa thực thi script."
+    ]
+  },
+  "51": {
+    "version": "1.5.1",
+    "items": [
+      "Khôi phục form thêm website đơn giản và tự nhận diện tìm kiếm, mục lục, nội dung.",
+      "Cải thiện phân trang mục lục và nhận diện thông tin truyện tiếng Việt.",
+      "Báo lỗi theo trường Legado, cho phép chỉnh sửa từng nguồn."
+    ]
+  },
+  "52": {
+    "version": "1.5.2",
+    "items": [
+      "Thêm website chỉ bằng tên và đường dẫn, không bắt buộc nhập tên truyện kiểm thử.",
+      "Tự mở danh mục sau khi lưu, tránh trùng tên miền, hiển thị trạng thái nguồn.",
+      "Chuyển kiểm thử từ khóa, URL truyện và chương mẫu sang phần nâng cao."
+    ]
+  },
+  "53": {
+    "version": "1.5.3",
+    "items": [
+      "Mở rộng quy tắc Legado theo tầng, chỉ mục dương/âm, trích xuất nhiều đoạn và XPath metadata.",
+      "Hỗ trợ thêm tùy chọn URL tĩnh dùng dấu nháy đơn.",
+      "Tải và phân tích ZIP VBook từ kho; chưa thực thi plugin.",
+      "Giữ nguyên từ điển và bộ máy dịch."
+    ]
+  }
+}
