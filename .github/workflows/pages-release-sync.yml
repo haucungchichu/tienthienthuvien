@@ -3,11 +3,13 @@ on:
   push:
     branches: [main]
     paths: ['index.html', 'changelog.json', 'sync-release.py', '.github/workflows/pages-release-sync.yml']
+  repository_dispatch:
+    types: [panda-apk-published]
   workflow_dispatch:
   schedule:
     - cron: '17 * * * *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -15,19 +17,28 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    if: github.repository == 'haucungchichu/Tienthienthuvien' || github.repository == 'haucungchichu/tienthienthuvien'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
-      - name: Prepare site and read public release metadata
+      - name: Read public metadata and retain confirmed release history
         run: |
+          set -euo pipefail
           mkdir -p _site
-          cp index.html changelog.json _site/
-          python3 sync-release.py _site/release.json
+          python3 sync-release.py _site/release.json release-history.json
+          git add release-history.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record verified APK release history'
+            git push origin HEAD:main
+          fi
+          cp index.html changelog.json release-history.json _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
