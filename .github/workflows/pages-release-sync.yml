@@ -2,7 +2,7 @@ name: Website - Dong Bo APK Va Phat Hanh
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'changelog.json', 'sync-release.py', '.github/workflows/pages-release-sync.yml']
+    paths: ['index.html', 'changelog.json', 'sync-release.py', 'reader/**', '.github/workflows/pages-release-sync.yml']
   repository_dispatch:
     types: [panda-apk-published]
   workflow_dispatch:
@@ -39,6 +39,10 @@ jobs:
             git push origin HEAD:main
           fi
           cp index.html changelog.json release-history.json _site/
+          node --check reader/reader.js
+          node reader/test-reader.cjs
+          mkdir -p _site/reader
+          cp reader/index.html reader/reader.js reader/config.json reader/manifest.webmanifest _site/reader/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
