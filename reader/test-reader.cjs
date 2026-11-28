@@ -30,3 +30,13 @@ assert.equal(typeof importer.coverFile,'function');
 (async()=>{await assert.rejects(importer.coverFile(new Blob(['not image'])));await assert.rejects(importer.coverFile(new Blob([])));console.log('PASS manual image validation');})().catch(e=>{console.error(e);process.exitCode=1;});
 assert(html.includes('id="chooseCover"'));assert(src.includes('incompleteSearch'));assert(src.includes('JSON.stringify(check.chapters)!==JSON.stringify(parsed.chapters)'));assert(src.includes('manualFile?await TTTVImport.coverFile(manualFile)'));
 console.log('PASS 1.5.29 cover update and catalogue regression guards');
+
+const local=require('./local.js');
+const draft=local.makeDraft('Sách thử','Tác giả',[{title:'Chương 1',body:'Văn bản'}],'local-'+'a'.repeat(32));assert.equal(parse(draft).ready,1);
+const localRow=local.snapshot(draft,'local-'+'b'.repeat(32),'local',{chapter:'c-1',ratio:.25});assert.equal(localRow.raw.book.id,draft.book.id);assert.equal(localRow.position.ratio,.25);
+assert.throws(()=>local.snapshot(draft,'invalid'));assert.throws(()=>local.snapshot(draft,'local-'+'b'.repeat(32),'other'));
+assert.equal(local.validPosition({chapter:'c-1',ratio:1.1}),null);assert.equal(local.validPosition({chapter:'c-1',ratio:0}).ratio,0);
+const sw=fs.readFileSync(__dirname+'/sw.js','utf8');assert(sw.includes("u.origin!==self.location.origin"));assert(sw.includes("r.headers.has('Authorization')"));assert(!sw.includes('googleapis'));assert(!sw.includes('config.json'));
+for(const key of ['homeCloudCount','homeLocalCount','localList','saveOffline','newDraft','draftTitle','saveDraft','restoreLocal','voiceChoice','pauseAudio','pwaStatus'])assert(html.includes('id="'+key+'"'),key);
+assert(src.includes('Không ghi đè.'));assert(src.includes("cloudBook=null;positionBase=null"));assert(src.includes("TTTVLocal.position(localKey"));
+console.log('PASS local draft schema, backup validation, local positions and static-only PWA guards');
