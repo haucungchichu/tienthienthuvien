@@ -25,3 +25,8 @@ assert(src.includes("expected!==uid"));
 assert(src.includes("parentHash:oldHash"));
 assert(src.includes("await verifyBytes(o,24*1024*1024,e)"));
 console.log('PASS web session and cover repair integration guards');
+
+assert.equal(typeof importer.coverFile,'function');
+(async()=>{await assert.rejects(importer.coverFile(new Blob(['not image'])));await assert.rejects(importer.coverFile(new Blob([])));console.log('PASS manual image validation');})().catch(e=>{console.error(e);process.exitCode=1;});
+assert(html.includes('id="chooseCover"'));assert(src.includes('incompleteSearch'));assert(src.includes('JSON.stringify(check.chapters)!==JSON.stringify(parsed.chapters)'));assert(src.includes('manualFile?await TTTVImport.coverFile(manualFile)'));
+console.log('PASS 1.5.29 cover update and catalogue regression guards');
