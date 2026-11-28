@@ -52,7 +52,7 @@ assert(local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c1',ratio:.2}))
 assert(!local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c2',ratio:.2}));
 const backup=local.backupRows([{...localRow,link,pendingPosition:true}]);assert.equal(backup.books.length,1);assert(!('link' in backup.books[0]));assert(!('pendingPosition' in backup.books[0]));assert.equal(local.validateBackup(backup)[0].raw.book.id,draft.book.id);assert.throws(()=>local.validateBackup({format:'tttv-local-library',version:1,books:Array(25).fill(localRow)}));
 for(const key of ['cloudSort','cloudFilter','localSort','localFilter','skin','spacing','readerWidth','backupAll','restoreAll','autoOffline','saveSettingsCloud','loadSettingsCloud'])assert(html.includes('id="'+key+'"'),key);
-assert(src.includes("link.account!==account"));assert(src.includes("canAppendPosition(link.base,current2?.id||'')"));assert(src.includes('saved.pendingPosition'));assert(sw.includes('tttv-reader-shell-133'));assert(sw.includes('reader.js?v=133'));assert(html.includes('reader.js?v=133'));
+assert(src.includes("link.account!==account"));assert(src.includes("canAppendPosition(link.base,current2?.id||'')"));assert(src.includes('saved.pendingPosition'));assert(sw.includes('tttv-reader-shell-134'));assert(sw.includes('reader.js?v=134'));assert(html.includes('reader.js?v=134'));
 console.log('PASS 1.5.31 appearance, account-linked offline positions, backup isolation, UI and cache version');
 
 const sources=require('./sources.js'), exporter=require('./export.js');
@@ -65,10 +65,20 @@ assert.equal(sources.added([{url:'a'}],[{url:'a'},{url:'b'}]).length,1);
 assert.equal(exporter.esc('<&"'), '&lt;&amp;&quot;');
 (async()=>{const d={url:'https://example.com/book',title:'Truyện & thử',author:'Tác giả',toc:[{url:'https://example.com/c1',title:'Chương 1'},{url:'https://example.com/c2',title:'Chương 2'}]},result=new Map([[d.toc[0].url,{title:'Chương 1',body:'Văn bản < thử'}]]),book=await sources.bookRaw(d,result);assert.equal(parse(book).chapters.length,1);assert.equal((await sources.bookRaw(d,result)).book.id,book.book.id);const blob=exporter.epub(book,importer.crc32),bytes=new Uint8Array(await blob.arrayBuffer()),zip=importer.zipIndex(bytes);assert.equal([...zip.keys()][0],'mimetype');assert.equal(new TextDecoder().decode(await importer.extract(bytes,zip,'mimetype')),'application/epub+zip');assert(zip.has('META-INF/container.xml'));assert(zip.has('OEBPS/nav.xhtml'));assert(new TextDecoder().decode(await importer.extract(bytes,zip,'OEBPS/c1.xhtml')).includes('Văn bản &lt; thử'));assert((await exporter.txt(book).text()).includes('Chương 1'));console.log('PASS source stable ID, selective chapter export, EPUB ZIP CRC and XML escaping');})().catch(e=>{console.error(e);process.exitCode=1;});
 for(const key of ['sourcePanel','sourceChoice','sourceSearch','sourceOpen','sourceCheck','sourceToc','sourceStart','sourcePause','sourceResume','sourceSave','sourcePublish','sourceTxt','sourceEpub'])assert(html.includes('id="'+key+'"'),key);
-assert(sw.includes('sources.js?v=133'));assert(sw.includes('source-ui.js?v=133'));assert(src.includes('TTTVLocal.putSource(row)'));
+assert(sw.includes('sources.js?v=134'));assert(sw.includes('source-ui.js?v=134'));assert(src.includes('TTTVLocal.putSource(row)'));
 console.log('PASS 1.5.32 source UI and static cache');
 
 for(const key of ['homePanel','cloudPanel','localPanel','importPanel','editorPanel','sourcePanel','sourceDetailPanel','sourceDownloadPanel','sourceReadPanel','beautyPanel','accountPanel','syncPanel','backupPanel','reading','resumeReading','globalStatus','globalSourceStatus','homeCloudChapters','homeLocalChapters'])assert(html.includes('id="'+key+'"'),key);
 assert(src.includes("id!==target"));assert(src.includes("history.pushState"));assert(src.includes("history.replaceState"));assert(src.includes("window.addEventListener('popstate'"));assert(src.includes("parkedRatio=currentRatio()"));assert(src.includes("ratio=currentRatio(),i=idx"));assert(src.includes("activeScreen!=='reading'||restoringRatio"));assert(!src.includes("nav.dataset.jump).scrollIntoView"));
 const routeUI=fs.readFileSync(__dirname+'/source-ui.js','utf8');assert(routeUI.includes("TTTVRoute('sourceDetailPanel')"));assert(routeUI.includes("TTTVRoute('sourceReadPanel')"));
 console.log('PASS 1.5.33 routed screens, browser history and position-safe reader parking');
+
+const dd=require('./damdao.js');
+assert.equal(dd.validKey({kty:'EC',crv:'P-256',x:'a'.repeat(43),y:'b'.repeat(43)}),true);
+assert.equal(dd.validKey({kty:'EC',crv:'P-256',x:'a'.repeat(43),y:'b'.repeat(43),d:'private'}),false);
+assert.throws(()=>dd.document({schema:1,revision:-1,sources:[]}));
+assert.throws(()=>dd.document({schema:1,revision:1,sources:[{name:'A',category:'vi',origin:'https://example.org'},{name:'A',category:'vi',origin:'https://example.org/x'}]}));
+(async()=>{const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),key=await crypto.subtle.exportKey('jwk',keys.publicKey),payload=JSON.stringify({schema:1,revision:7,sources:[]}),sig=Buffer.from(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keys.privateKey,new TextEncoder().encode(payload))).toString('base64url');assert.equal((await dd.verify({payload,signature:sig},key)).revision,7);await assert.rejects(dd.verify({payload:payload.replace('"revision":7','"revision":8'),signature:sig},key));console.log('PASS signed common catalog and tamper rejection');})().catch(e=>{console.error(e);process.exitCode=1;});
+for(const id of ['homeRecent','historyDevice','clearRecent','lastSync','sessionState','checkRemotePosition','remotePositionState','damdaoStatus','syncDamdao','damdaoList'])assert(html.includes('id="'+id+'"'),id);
+assert(src.includes('recordVerifiedPosition'));assert(src.includes('positionHeadFor(b,e)'));assert(src.includes('checkRemotePosition(false)'));assert(sw.includes('damdao.js?v=134'));assert(!sw.includes('config.json'));
+console.log('PASS 1.5.34 recent reading, session state and dynamic source UI integration');
