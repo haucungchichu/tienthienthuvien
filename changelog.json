@@ -64,5 +64,14 @@
       "Lưu lịch sử các bản được quan sát xác nhận; hiển thị thay đổi tích lũy khi bỏ qua bản trung gian.",
       "Giữ nguyên từ điển, bộ máy dịch và các chức năng nguồn truyện của 1.5.3."
     ]
+  },
+  "55": {
+    "version": "1.5.5",
+    "items": [
+      "Tự động yêu cầu một lần triển khai website mới nếu Workflow đồng bộ thất bại; không lặp vô hạn.",
+      "Giữ lần triển khai đang chạy, ghi rõ trạng thái thử lại và giữ đồng bộ mỗi giờ làm dự phòng.",
+      "Nếu cả hai máy chủ không trả metadata hợp lệ, không thay website đang hoạt động bằng dữ liệu rỗng.",
+      "Giữ cơ chế đồng bộ nhật ký khi Publish APK, giữ nguyên nguồn truyện, từ điển và bộ máy dịch."
+    ]
   }
 }
