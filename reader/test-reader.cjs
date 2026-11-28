@@ -14,3 +14,14 @@ assert.throws(()=>importer.resolvePath('book.opf','https://evil.invalid/x'));
 assert.equal(importer.splitTxt('Chương 1: A\nNội dung\nChương 2: B\nĐoạn cuối','test.txt').length,2);
 assert.equal(importer.splitTxt('Không có tiêu đề','test.txt')[0].title,'test');
 (async()=>{const input=new Blob(['Chương 1: A\nNội dung tiếng Việt']);Object.defineProperty(input,'name',{value:'test.txt'});const data=await importer.prepare(input);assert.equal(data.raw.book.id,'ebook-'+createHash('sha256').update(await input.text()).digest('hex'));assert.equal(data.raw.book.chapters[0].id,'c-1');assert.equal(parse(data.raw).ready,1);assert.throws(()=>importer.zipIndex(new Uint8Array(30)));console.log('PASS TXT import, deterministic Android IDs, bounded ZIP validation');})().catch(e=>{console.error(e);process.exitCode=1;});
+
+assert.equal(typeof importer.coverOnly,'function');
+(async()=>{await assert.rejects(importer.coverOnly(new Uint8Array(22)));console.log('PASS invalid original ZIP rejected by cover-only recovery');})().catch(e=>{console.error(e);process.exitCode=1;});
+const fs=require('node:fs'),src=fs.readFileSync(__dirname+'/reader.js','utf8'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+for(const key of ['keepSession','repairCover'])assert(html.includes('id="'+key+'"'));
+assert(src.includes("sessionStorage.setItem(SESSION"));
+assert(!src.includes("localStorage.setItem(SESSION"));
+assert(src.includes("expected!==uid"));
+assert(src.includes("parentHash:oldHash"));
+assert(src.includes("await verifyBytes(o,24*1024*1024,e)"));
+console.log('PASS web session and cover repair integration guards');
