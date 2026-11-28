@@ -12,5 +12,12 @@
     "sha256": "affce18b186ec6451ce1a6b3f022da7d3bef0eb14dc4841a32fbf68f28bbd17a",
     "versionCode": 54,
     "versionName": "1.5.4"
+  },
+  "55": {
+    "bytes": 46778080,
+    "publishedAt": "2026-11-28T05:55:45.024Z",
+    "sha256": "c4bbf5ddfaedf2e4825f42794ec886a7516ab33f81e7fa287ca7fcaa770fbe06",
+    "versionCode": 55,
+    "versionName": "1.5.5"
   }
 }
