@@ -47,9 +47,27 @@ jobs:
           node --check reader/sources.js
           node --check reader/export.js
           node --check reader/source-ui.js
+          node --check reader/damdao.js
           node reader/test-reader.cjs
           mkdir -p _site/reader
-          cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest reader/local.js reader/sw.js reader/pwa.js reader/icon.svg reader/sources.js reader/export.js reader/source-ui.js _site/reader/
+          cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest reader/local.js reader/sw.js reader/pwa.js reader/icon.svg reader/sources.js reader/export.js reader/source-ui.js reader/damdao.js _site/reader/
+      - name: Configure public catalog verification key (optional)
+        env:
+          DAMDAO_PUBLIC_JWK: ${{ vars.DAMDAO_CATALOG_PUBLIC_JWK }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          raw=os.environ.get('DAMDAO_PUBLIC_JWK','').strip()
+          if raw:
+              k=json.loads(raw)
+              assert k.get('kty')=='EC' and k.get('crv')=='P-256' and 'd' not in k
+              assert all(re.fullmatch(r'[A-Za-z0-9_-]{43}',k.get(n,'')) for n in ('x','y'))
+              p=Path('_site/reader/config.json')
+              c=json.loads(p.read_text())
+              c['damdaoPublicJwk']={n:k[n] for n in ('kty','crv','x','y')}
+              p.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
+          PY
       - name: Select unique artifact for this build attempt
         id: artifact_name
         run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
