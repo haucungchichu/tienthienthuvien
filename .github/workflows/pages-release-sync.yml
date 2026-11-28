@@ -2,7 +2,7 @@ name: Website - Dong Bo APK Va Phat Hanh
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'changelog.json', 'sync-release.py', 'reader/**', '.github/workflows/pages-release-sync.yml']
+    paths: ['index.html', 'changelog.json', 'sync-release.py', 'reader/**', 'tools/site-capacity.cjs', 'tools/test-site-capacity.cjs', '.github/workflows/pages-release-sync.yml']
   repository_dispatch:
     types: [panda-apk-published]
   workflow_dispatch:
@@ -48,9 +48,11 @@ jobs:
           node --check reader/export.js
           node --check reader/source-ui.js
           node --check reader/damdao.js
+          node --check reader/capacity.js
+          node tools/test-site-capacity.cjs
           node reader/test-reader.cjs
           mkdir -p _site/reader
-          cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest reader/local.js reader/sw.js reader/pwa.js reader/icon.svg reader/sources.js reader/export.js reader/source-ui.js reader/damdao.js _site/reader/
+          cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest reader/local.js reader/sw.js reader/pwa.js reader/icon.svg reader/sources.js reader/export.js reader/source-ui.js reader/damdao.js reader/capacity.js _site/reader/
       - name: Configure public catalog verification key (optional)
         env:
           DAMDAO_PUBLIC_JWK: ${{ vars.DAMDAO_CATALOG_PUBLIC_JWK }}
@@ -68,6 +70,8 @@ jobs:
               c['damdaoPublicJwk']={n:k[n] for n in ('kty','crv','x','y')}
               p.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
           PY
+      - name: Measure actual website size and guard deployment limit
+        run: node tools/site-capacity.cjs _site
       - name: Select unique artifact for this build attempt
         id: artifact_name
         run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
