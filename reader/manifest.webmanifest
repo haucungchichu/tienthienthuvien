@@ -1,0 +1,10 @@
+{
+  "name": "Tiên Thiên Thư Viện",
+  "short_name": "Tiên Thiên",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171220",
+  "theme_color": "#21182e"
+}
