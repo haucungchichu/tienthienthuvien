@@ -71,7 +71,7 @@ jobs:
               p.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Measure actual website size and guard deployment limit
-        run: node tools/site-capacity.cjs _site
+        run: SITE_COMMIT="$(git rev-parse HEAD)" node tools/site-capacity.cjs _site
       - name: Select unique artifact for this build attempt
         id: artifact_name
         run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
