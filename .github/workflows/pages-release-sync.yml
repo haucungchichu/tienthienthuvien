@@ -40,9 +40,10 @@ jobs:
           fi
           cp index.html changelog.json release-history.json _site/
           node --check reader/reader.js
+          node --check reader/import.js
           node reader/test-reader.cjs
           mkdir -p _site/reader
-          cp reader/index.html reader/reader.js reader/config.json reader/manifest.webmanifest _site/reader/
+          cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest _site/reader/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
