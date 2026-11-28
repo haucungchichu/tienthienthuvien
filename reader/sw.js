@@ -8,3 +8,4 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promis
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('Authorization'))return;
 if(r.mode==='navigate'&&(u.pathname===new URL('./',self.registration.scope).pathname||u.pathname===new URL('./index.html',self.registration.scope).pathname)){e.respondWith(fetch(r).catch(async()=>{const c=await caches.open(CACHE);return await c.match('./index.html')||Response.error();}));return;}
 if(!allowed.has(u.href))return;e.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r);return cached||fetch(r);}));});
+self.addEventListener('message',e=>{if(e.data?.type==='TTTV_ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting());});
