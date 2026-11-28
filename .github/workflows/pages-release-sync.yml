@@ -9,22 +9,22 @@ on:
   schedule:
     - cron: '17 * * * *'
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     if: github.repository == 'haucungchichu/Tienthienthuvien' || github.repository == 'haucungchichu/tienthienthuvien'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.artifact_name.outputs.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - uses: actions/configure-pages@v5
@@ -50,9 +50,44 @@ jobs:
           node reader/test-reader.cjs
           mkdir -p _site/reader
           cp reader/index.html reader/reader.js reader/import.js reader/config.json reader/manifest.webmanifest reader/local.js reader/sw.js reader/pwa.js reader/icon.svg reader/sources.js reader/export.js reader/source-ui.js _site/reader/
-      - uses: actions/upload-pages-artifact@v3
+      - name: Select unique artifact for this build attempt
+        id: artifact_name
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
+          name: ${{ steps.artifact_name.outputs.name }}
           path: _site
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url }}
+    steps:
+      # Allow the artifact index to catch up before looking up the uploaded bundle.
+      - name: Wait for artifact indexing
+        run: sleep 15
       - name: Deploy website
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
+        continue-on-error: true
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+      - name: Backoff if deployment failed
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deployment without uploading a duplicate
+        if: steps.deployment.outcome == 'failure'
+        id: retry_deployment
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
