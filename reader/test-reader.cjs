@@ -5,3 +5,12 @@ const a='a'.repeat(64),z='b'.repeat(64),c='c'.repeat(64),f=(id,h,p)=>({id,size:'
 assert.equal(heads([f('x',a),f('y',z,a)],'cloud-book-162')[0].file.id,'y');assert.equal(heads([f('x',a),f('y',z,a),f('v',c,a)],'cloud-book-162')[0].conflict,true);assert.equal(heads([f('y',z,a)],'cloud-book-162')[0].conflict,true);
 (async()=>{const pos={format:'panda-cloud-position',version:1,book:'b1',chapter:'c1',ratio:.3,hash:createHash('sha256').update(b.chapters[0].body).digest('hex')};assert.equal((await readPos(pos,parse(raw))).chapter,'c1');await assert.rejects(readPos({...pos,hash:a},parse(raw)));assert(canAppendPosition('',''));assert(!canAppendPosition('a','b'));assert(!canAppendPosition(null,''));const made=await makePosition(parse(raw),0,.3);assert(samePosition(made,{...pos,anchor:null}));await assert.rejects(makePosition(parse(raw),1,.5));console.log('PASS Web Reader schema, history branches and reading position content hash');})().catch(e=>{console.error(e);process.exitCode=1;});
 assert.equal(displayTitle('A.tttv.json'),'A');assert.equal(displayTitle('A.txt B'),'A.txt B');assert(shouldAutoSave(true,true,false,true,true));assert(!shouldAutoSave(true,true,true,true,true));assert(!shouldAutoSave(true,true,false,true,false));assert.equal(cleanPrefs({font:99,theme:'bad'}).font,32);
+
+const importer=require('./import.js');
+assert.equal(importer.crc32(new TextEncoder().encode('123456789')),0xcbf43926);
+assert.equal(importer.resolvePath('OEBPS/book.opf','Text/a.xhtml'),'OEBPS/Text/a.xhtml');
+assert.throws(()=>importer.resolvePath('book.opf','../a.xhtml'));
+assert.throws(()=>importer.resolvePath('book.opf','https://evil.invalid/x'));
+assert.equal(importer.splitTxt('Chương 1: A\nNội dung\nChương 2: B\nĐoạn cuối','test.txt').length,2);
+assert.equal(importer.splitTxt('Không có tiêu đề','test.txt')[0].title,'test');
+(async()=>{const input=new Blob(['Chương 1: A\nNội dung tiếng Việt']);Object.defineProperty(input,'name',{value:'test.txt'});const data=await importer.prepare(input);assert.equal(data.raw.book.id,'ebook-'+createHash('sha256').update(await input.text()).digest('hex'));assert.equal(data.raw.book.chapters[0].id,'c-1');assert.equal(parse(data.raw).ready,1);assert.throws(()=>importer.zipIndex(new Uint8Array(30)));console.log('PASS TXT import, deterministic Android IDs, bounded ZIP validation');})().catch(e=>{console.error(e);process.exitCode=1;});
