@@ -23,7 +23,7 @@ assert(src.includes("sessionStorage.setItem(SESSION"));
 assert(!src.includes("localStorage.setItem(SESSION"));
 assert(src.includes("expected!==uid"));
 assert(src.includes("parentHash:oldHash"));
-assert(src.includes("await verifyBytes(o,24*1024*1024,e)"));
+assert(src.includes("await verifyBytes(o,32*1024*1024,e)"));
 console.log('PASS web session and cover repair integration guards');
 
 assert.equal(typeof importer.coverFile,'function');
@@ -40,3 +40,17 @@ const sw=fs.readFileSync(__dirname+'/sw.js','utf8');assert(sw.includes("u.origin
 for(const key of ['homeCloudCount','homeLocalCount','localList','saveOffline','newDraft','draftTitle','saveDraft','restoreLocal','voiceChoice','pauseAudio','pwaStatus'])assert(html.includes('id="'+key+'"'),key);
 assert(src.includes('Không ghi đè.'));assert(src.includes("cloudBook=null;positionBase=null"));assert(src.includes("TTTVLocal.position(localKey"));
 console.log('PASS local draft schema, backup validation, local positions and static-only PWA guards');
+
+const {cleanAppearance}=require('./reader.js');
+assert.deepEqual(cleanAppearance({skin:'bamboo',spacing:2.2,width:600}),{skin:'bamboo',spacing:2.2,width:600});
+assert.deepEqual(cleanAppearance({skin:'bad',spacing:99,width:-1}),{skin:'panda',spacing:1.85,width:800});
+const link={account:'account1',head:'a'.repeat(64),base:'position1'};
+assert.deepEqual(local.cloudLink(link),link);
+assert.equal(local.cloudLink({...link,head:'invalid'}),null);
+assert.equal(local.cloudLink({...link,base:'bad id'}),null);
+assert(local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c1',ratio:.2}));
+assert(!local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c2',ratio:.2}));
+const backup=local.backupRows([{...localRow,link,pendingPosition:true}]);assert.equal(backup.books.length,1);assert(!('link' in backup.books[0]));assert(!('pendingPosition' in backup.books[0]));assert.equal(local.validateBackup(backup)[0].raw.book.id,draft.book.id);assert.throws(()=>local.validateBackup({format:'tttv-local-library',version:1,books:Array(25).fill(localRow)}));
+for(const key of ['cloudSort','cloudFilter','localSort','localFilter','skin','spacing','readerWidth','backupAll','restoreAll','autoOffline','saveSettingsCloud','loadSettingsCloud'])assert(html.includes('id="'+key+'"'),key);
+assert(src.includes("link.account!==account"));assert(src.includes("canAppendPosition(link.base,current2?.id||'')"));assert(src.includes('saved.pendingPosition'));assert(sw.includes('tttv-reader-shell-131'));assert(sw.includes('reader.js?v=131'));assert(html.includes('reader.js?v=131'));
+console.log('PASS 1.5.31 appearance, account-linked offline positions, backup isolation, UI and cache version');
