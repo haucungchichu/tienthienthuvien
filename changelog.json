@@ -73,5 +73,13 @@
       "Nếu cả hai máy chủ không trả metadata hợp lệ, không thay website đang hoạt động bằng dữ liệu rỗng.",
       "Giữ cơ chế đồng bộ nhật ký khi Publish APK, giữ nguyên nguồn truyện, từ điển và bộ máy dịch."
     ]
+  },
+  "212": {
+    "version": "1.6.72",
+    "items": [
+      "Bản ổn định: cập nhật chính thức Version Code 212, giữ Worker 211 và toàn bộ dữ liệu cũ.",
+      "Sáu model HachimiMT Offline, Convert Mượt 1.756 mẫu, quản lý dung lượng và dọn cache trùng khớp sau xác nhận.",
+      "Bản cập nhật gọn giữ model đã cài; bản Full Offline dành cho cài mới."
+    ]
   }
 }
