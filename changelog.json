@@ -81,5 +81,12 @@
       "Sáu model HachimiMT Offline, Convert Mượt 1.756 mẫu, quản lý dung lượng và dọn cache trùng khớp sau xác nhận.",
       "Bản cập nhật gọn giữ model đã cài; bản Full Offline dành cho cài mới."
     ]
+  },
+  "229": {
+    "version": "1.6.90",
+    "items": [
+      "Gỡ dịch Gemini trực tuyến, dịch nền Gemini, cầu nối API và tùy chọn Gemini. Giữ STV, VietPhrase, GGUF, HachimiMT, dữ liệu và checkpoint offline.",
+      "Ổn định chuyển chế độ dịch khi Gemini đã gỡ; tăng bảo vệ bộ đệm GGUF; giữ bản dịch, model, checkpoint, tài khoản, Worker 211 và dữ liệu cũ. Bản cập nhật chính thức có chữ ký cũ; Full Offline là gói riêng. Tải truyện theo tác vụ hiện tại, giữ tiến độ đã lưu kể cả khi hoàn tất và khôi phục đúng truyện; thử lại hoàn tất R2 khi lỗi tạm thời."
+    ]
   }
 }
