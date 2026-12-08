@@ -6,6 +6,13 @@
     "versionCode": 212,
     "versionName": "1.6.72"
   },
+  "229": {
+    "bytes": 167474587,
+    "publishedAt": "2026-12-08T13:23:26.198Z",
+    "sha256": "e5531eb58fefe479afec64f8ad9d197f8da3d0349572033ffc588a3f29c89f7b",
+    "versionCode": 229,
+    "versionName": "1.6.90"
+  },
   "47": {
     "bytes": 46765820,
     "publishedAt": "2026-11-27T17:11:30.669Z",
