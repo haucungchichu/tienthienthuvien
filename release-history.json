@@ -62,6 +62,13 @@
     "versionCode": 252,
     "versionName": "1.7.13"
   },
+  "253": {
+    "bytes": 170002103,
+    "publishedAt": "2026-12-20T16:09:07.688Z",
+    "sha256": "65f07d9534178dd75c72bac9b7a03bfa9fc0cf77c38ee8084726bd4cc3152cc5",
+    "versionCode": 253,
+    "versionName": "1.7.14"
+  },
   "47": {
     "bytes": 46765820,
     "publishedAt": "2026-11-27T17:11:30.669Z",
