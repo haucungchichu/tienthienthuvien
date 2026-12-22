@@ -1,3 +1,3 @@
-# Web Reader 1.5.25
+# Web Reader 1.5.36
 
-Deploy files in reader/ on the official website. Set googleWebClientId in config.json to the public Web OAuth client ID from the same Google Cloud project as Android, with the actual HTTPS origin allowed. Do not publish client secrets or tokens. The reader uses drive.file, keeps tokens in memory, checks SHA-256, and only appends a position on explicit confirmation. A concurrent update or unverified history blocks saving; simultaneous writes may create a branch, detected after upload. Android's existing conflict rules are unchanged. No automatic position upload, no background or offline book caching. Manifest is initial PWA support only. Run node test-reader.cjs before deploying and test real Google OAuth, PC and Safari/iPhone.
+Deploy files in reader/ on the official website. Books, reading positions, history and appearance settings are stored locally in the browser; backup and restore use JSON files on the device. Source catalog (Dam Dao) sync only updates the signed source list. Run node test-reader.cjs before deploying and test on PC and Safari/iPhone.
