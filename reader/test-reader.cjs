@@ -52,7 +52,7 @@ assert(local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c1',ratio:.2}))
 assert(!local.sameLocalPosition({chapter:'c1',ratio:.2},{chapter:'c2',ratio:.2}));
 const backup=local.backupRows([{...localRow,pendingPosition:true}]);assert.equal(backup.books.length,1);assert(!('link' in backup.books[0]));assert(!('pendingPosition' in backup.books[0]));assert.equal(local.validateBackup(backup)[0].raw.book.id,draft.book.id);assert.throws(()=>local.validateBackup({format:'tttv-local-library',version:1,books:Array(25).fill(localRow)}));
 for(const key of ['localSort','localFilter','skin','spacing','readerWidth','backupAll','restoreAll'])assert(html.includes('id="'+key+'"'),key);
-assert(sw.includes('tttv-reader-shell-136'));assert(sw.includes('reader.js?v=136'));assert(html.includes('reader.js?v=136'));
+assert(sw.includes('tttv-reader-shell-137'));assert(sw.includes('reader.js?v=137'));assert(html.includes('reader.js?v=137'));
 console.log('PASS appearance, backup isolation, local UI and cache version');
 
 const sources=require('./sources.js'), exporter=require('./export.js');
@@ -65,7 +65,7 @@ assert.equal(sources.added([{url:'a'}],[{url:'a'},{url:'b'}]).length,1);
 assert.equal(exporter.esc('<&"'), '&lt;&amp;&quot;');
 (async()=>{const d={url:'https://example.com/book',title:'Truyện & thử',author:'Tác giả',toc:[{url:'https://example.com/c1',title:'Chương 1'},{url:'https://example.com/c2',title:'Chương 2'}]},result=new Map([[d.toc[0].url,{title:'Chương 1',body:'Văn bản < thử'}]]),book=await sources.bookRaw(d,result);assert.equal(parse(book).chapters.length,1);assert.equal((await sources.bookRaw(d,result)).book.id,book.book.id);const blob=exporter.epub(book,importer.crc32),bytes=new Uint8Array(await blob.arrayBuffer()),zip=importer.zipIndex(bytes);assert.equal([...zip.keys()][0],'mimetype');assert.equal(new TextDecoder().decode(await importer.extract(bytes,zip,'mimetype')),'application/epub+zip');assert(zip.has('META-INF/container.xml'));assert(zip.has('OEBPS/nav.xhtml'));assert(new TextDecoder().decode(await importer.extract(bytes,zip,'OEBPS/c1.xhtml')).includes('Văn bản &lt; thử'));assert((await exporter.txt(book).text()).includes('Chương 1'));console.log('PASS source stable ID, selective chapter export, EPUB ZIP CRC and XML escaping');})().catch(e=>{console.error(e);process.exitCode=1;});
 for(const key of ['sourcePanel','sourceChoice','sourceSearch','sourceOpen','sourceCheck','sourceToc','sourceStart','sourcePause','sourceResume','sourceSave','sourceTxt','sourceEpub'])assert(html.includes('id="'+key+'"'),key);
-assert(sw.includes('sources.js?v=136'));assert(sw.includes('source-ui.js?v=136'));assert(src.includes('TTTVLocal.putSource(row)'));
+assert(sw.includes('sources.js?v=137'));assert(sw.includes('source-ui.js?v=137'));assert(src.includes('TTTVLocal.putSource(row)'));
 console.log('PASS 1.5.32 source UI and static cache');
 
 for(const key of ['homePanel','localPanel','importPanel','editorPanel','sourcePanel','sourceDetailPanel','sourceDownloadPanel','sourceReadPanel','beautyPanel','accountPanel','backupPanel','reading','resumeReading','globalStatus','globalSourceStatus','homeLocalChapters'])assert(html.includes('id="'+key+'"'),key);
@@ -80,7 +80,7 @@ assert.throws(()=>dd.document({schema:1,revision:-1,sources:[]}));
 assert.throws(()=>dd.document({schema:1,revision:1,sources:[{name:'A',category:'vi',origin:'https://example.org'},{name:'A',category:'vi',origin:'https://example.org/x'}]}));
 (async()=>{const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),key=await crypto.subtle.exportKey('jwk',keys.publicKey),payload=JSON.stringify({schema:1,revision:7,sources:[]}),sig=Buffer.from(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keys.privateKey,new TextEncoder().encode(payload))).toString('base64url');assert.equal((await dd.verify({payload,signature:sig},key)).revision,7);await assert.rejects(dd.verify({payload:payload.replace('"revision":7','"revision":8'),signature:sig},key));console.log('PASS signed common catalog and tamper rejection');})().catch(e=>{console.error(e);process.exitCode=1;});
 for(const id of ['homeRecent','historyDevice','clearRecent','damdaoStatus','syncDamdao','damdaoList'])assert(html.includes('id="'+id+'"'),id);
-assert(sw.includes('damdao.js?v=136'));assert(!sw.includes('config.json'));
+assert(sw.includes('damdao.js?v=137'));assert(!sw.includes('config.json'));
 console.log('PASS recent reading and dynamic source UI integration');
 
 const cap=require('./capacity.js'),buildCap=require('../tools/site-capacity.cjs');
@@ -89,5 +89,5 @@ const capReport=buildCap.makeReport(capGroups,'2026-11-28T00:00:00.000Z',null).d
 assert.equal(cap.validate(capReport),capReport);assert.throws(()=>cap.validate({...capReport,usedBytes:capReport.usedBytes+1}));assert.throws(()=>cap.validate({...capReport,remainingBytes:0}));assert.throws(()=>cap.validate({...capReport,level:'blocked'}));
 for(const n of [0,499999999,500000000,799999999,800000000,900000000,999999999,1000000000])assert.equal(cap.level(n),buildCap.level(n));
 for(const k of ['securityPanel','capacityUsed','capacityRemaining','capacityPercent','capacityFiles','capacityMeter','capacityLevel','capacityTime','capacityStatus','capacityRefresh','capacityGroups'])assert(html.includes('id="'+k+'"'),k);
-assert(src.includes("'securityPanel'"));assert(src.includes("new CustomEvent('tttv-screen'"));assert(sw.includes('capacity.js?v=136'));assert(!sw.includes('site-capacity.json'));assert(html.includes('capacity.js?v=136'));
+assert(src.includes("'securityPanel'"));assert(src.includes("new CustomEvent('tttv-screen'"));assert(sw.includes('capacity.js?v=137'));assert(!sw.includes('site-capacity.json'));assert(html.includes('capacity.js?v=137'));
 console.log('PASS capacity report validation, route, thresholds and noncached report');

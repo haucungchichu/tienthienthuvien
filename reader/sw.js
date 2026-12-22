@@ -1,7 +1,7 @@
 'use strict';
 // Cache only the public application shell. Never cache credentials or books.
-const CACHE='tttv-reader-shell-136';
-const assets=['./','./index.html','./import.js?v=136','./local.js?v=136','./reader.js?v=136','./sources.js?v=136','./export.js?v=136','./damdao.js?v=136','./source-ui.js?v=136','./pwa.js?v=136','./capacity.js?v=136','./manifest.webmanifest','./icon.svg'];
+const CACHE='tttv-reader-shell-137';
+const assets=['./','./index.html','./import.js?v=137','./local.js?v=137','./reader.js?v=137','./sources.js?v=137','./export.js?v=137','./damdao.js?v=137','./source-ui.js?v=137','./pwa.js?v=137','./capacity.js?v=137','./manifest.webmanifest','./icon.svg'];
 const allowed=new Set(assets.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('tttv-reader-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
