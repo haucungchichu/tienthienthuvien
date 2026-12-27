@@ -88,5 +88,15 @@
       "Gỡ dịch Gemini trực tuyến, dịch nền Gemini, cầu nối API và tùy chọn Gemini. Giữ STV, VietPhrase, GGUF, HachimiMT, dữ liệu và checkpoint offline.",
       "Ổn định chuyển chế độ dịch khi Gemini đã gỡ; tăng bảo vệ bộ đệm GGUF; giữ bản dịch, model, checkpoint, tài khoản, Worker 211 và dữ liệu cũ. Bản cập nhật chính thức có chữ ký cũ; Full Offline là gói riêng. Tải truyện theo tác vụ hiện tại, giữ tiến độ đã lưu kể cả khi hoàn tất và khôi phục đúng truyện; thử lại hoàn tất R2 khi lỗi tạm thời."
     ]
+  },
+  "267": {
+    "version": "1.7.28",
+    "items": [
+      "TWKAN: danh mục còn liên kết tiếp theo thì nút Tải Thêm Truyện/Trang Sau bấm được và nạp tiếp trang sau, không còn mờ đứng ở 12 truyện; nạp tiếp theo thể loại cũng không dừng sớm.",
+      "Ảnh bìa và bổ sung thông tin (enrich) bị chặn 403 không còn khóa danh mục TWKAN/69shuba; nạp danh mục tự gỡ khóa tạm và đi qua phiên xác minh đã lưu.",
+      "Popup phần thưởng đột phá Tu Vi không còn bật lại khi vào app; chỉ hiện một lần khi vừa đọc/nghe đủ và đột phá thật trong phiên đó.",
+      "Tinh gọn Nguồn Truyện: gom công cụ nguồn, nút Mở Nguồn Trong Trình Duyệt luôn hiện, giữ nguyên nguồn đã lưu và dữ liệu cũ.",
+      "Nguồn Web Truyện Chữ có sẵn trong nhóm Tiếng Việt, mục lục nạp qua API JSON, không cần đăng nhập/CAPTCHA."
+    ]
   }
 }
