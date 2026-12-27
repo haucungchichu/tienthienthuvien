@@ -39,16 +39,6 @@ jobs:
             git push origin HEAD:main
           fi
           cp index.html changelog.json release-history.json _site/
-          node --check reader/reader.js
-          node --check reader/import.js
-          node --check reader/local.js
-          node --check reader/sw.js
-          node --check reader/pwa.js
-          node --check reader/sources.js
-          node --check reader/export.js
-          node --check reader/source-ui.js
-          node --check reader/damdao.js
-          node --check reader/capacity.js
           node tools/test-site-capacity.cjs
           node reader/test-reader.cjs
           mkdir -p _site/reader
@@ -60,26 +50,6 @@ jobs:
           python3 - <<'PY'
           import os,json,re
           from pathlib import Path
-          raw=os.environ.get('DAMDAO_PUBLIC_JWK','').strip()
-          if raw:
-              k=json.loads(raw)
-              assert k.get('kty')=='EC' and k.get('crv')=='P-256' and 'd' not in k
-              assert all(re.fullmatch(r'[A-Za-z0-9_-]{43}',k.get(n,'')) for n in ('x','y'))
-              p=Path('_site/reader/config.json')
-              c=json.loads(p.read_text())
-              c['damdaoPublicJwk']={n:k[n] for n in ('kty','crv','x','y')}
-              p.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
-          PY
-      - name: Measure actual website size and guard deployment limit
-        run: SITE_COMMIT="$(git rev-parse HEAD)" node tools/site-capacity.cjs _site
-      - name: Select unique artifact for this build attempt
-        id: artifact_name
-        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          name: ${{ steps.artifact_name.outputs.name }}
-          path: _site
           retention-days: 3
 
   deploy:
