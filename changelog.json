@@ -114,5 +114,13 @@
       "Mỗi model dịch offline có ghi chú ngắn: thể loại hợp, điểm mạnh/yếu, dung lượng và tốc độ.",
       "Đổi tên VietPhrase thành QT và bổ sung 556 mục từ điển: tên ngoại lai, thành ngữ, thuật ngữ thể loại."
     ]
+  },
+  "270": {
+    "version": "1.7.31",
+    "items": [
+      "Thêm cửa hàng chủ đề: Đào Hoa Nguyên Ký, Trúc Lâm Gấu Trúc, Đêm Tím Tiên Cảnh, kèm Mặc Định Gấu Trúc để quay lại giao diện gốc.",
+      "Xem trước chủ đề rồi áp dụng cho cả ứng dụng và trình đọc, chỉ ứng dụng, hoặc chỉ trình đọc.",
+      "Đổi được icon APK ngoài màn hình chính theo chủ đề đã chọn; chưa chọn thì giao diện mặc định giữ nguyên."
+    ]
   }
 }
