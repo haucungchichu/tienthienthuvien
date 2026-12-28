@@ -98,5 +98,13 @@
       "Tinh gọn Nguồn Truyện: gom công cụ nguồn, nút Mở Nguồn Trong Trình Duyệt luôn hiện, giữ nguyên nguồn đã lưu và dữ liệu cũ.",
       "Nguồn Web Truyện Chữ có sẵn trong nhóm Tiếng Việt, mục lục nạp qua API JSON, không cần đăng nhập/CAPTCHA."
     ]
+  },
+  "268": {
+    "version": "1.7.29",
+    "items": [
+      "Xuất TXT/EPUB chọn được Bản gốc hoặc Bản dịch QT, STV, model offline; QT và STV dịch luôn khi xuất, không cần dịch trước.",
+      "Model offline chỉ xuất chương đã dịch và báo rõ chương còn thiếu, không lẫn bản gốc.",
+      "Sửa Bàn Sơn Nhân chỉ nạp 7 chương xem trước: nay nạp mục lục đầy đủ từ trang catalog, sách cũ tự nạp lại."
+    ]
   }
 }
