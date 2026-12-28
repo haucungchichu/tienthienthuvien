@@ -111,6 +111,13 @@
     "versionCode": 267,
     "versionName": "1.7.28"
   },
+  "268": {
+    "bytes": 167796487,
+    "publishedAt": "2026-12-28T15:34:50.193Z",
+    "sha256": "33cb3d6e48fafd965bd28d79395b010498fc7670c0a77f7f8480a84cbf1c8a5e",
+    "versionCode": 268,
+    "versionName": "1.7.29"
+  },
   "47": {
     "bytes": 46765820,
     "publishedAt": "2026-11-27T17:11:30.669Z",
