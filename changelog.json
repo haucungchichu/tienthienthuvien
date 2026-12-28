@@ -1,0 +1,118 @@
+{
+  "47": {
+    "version": "1.4.7",
+    "items": [
+      "Bổ sung hệ thống phát hành APK qua R2 và tải Multipart; giới hạn thiết kế 512 MiB.",
+      "Tích hợp danh mục nguồn Đàm Đạo có xác minh chữ ký và quyền quản trị.",
+      "Hoàn thiện cấu trúc máy chủ chính và dự phòng, giữ dữ liệu tài khoản độc lập."
+    ]
+  },
+  "48": {
+    "version": "1.4.8",
+    "items": [
+      "Giữ tài khoản, tu vi và Google Drive trên máy chủ chính; dự phòng cho tải APK và danh mục.",
+      "Cải thiện kiểm tra phiên bản, tải tiếp và kiểm tra SHA-256.",
+      "Mở rộng một số quy tắc JSONPath/XPath của Legado."
+    ]
+  },
+  "49": {
+    "version": "1.4.9",
+    "items": [
+      "Cải thiện nhập và kiểm tra từng nguồn truyện độc lập.",
+      "Mở rộng danh sách xem trước kho nguồn.",
+      "Nhận diện metadata kho VBook; chưa chạy plugin."
+    ]
+  },
+  "50": {
+    "version": "1.5.0",
+    "items": [
+      "Mở rộng hỗ trợ Legado: GET/POST tĩnh, một số header, mã hóa UTF-8/GBK/GB18030.",
+      "Lưu kho nguồn và hỗ trợ quy tắc mục lục riêng.",
+      "Kiểm tra cấu trúc ZIP VBook cục bộ, chưa thực thi script."
+    ]
+  },
+  "51": {
+    "version": "1.5.1",
+    "items": [
+      "Khôi phục form thêm website đơn giản và tự nhận diện tìm kiếm, mục lục, nội dung.",
+      "Cải thiện phân trang mục lục và nhận diện thông tin truyện tiếng Việt.",
+      "Báo lỗi theo trường Legado, cho phép chỉnh sửa từng nguồn."
+    ]
+  },
+  "52": {
+    "version": "1.5.2",
+    "items": [
+      "Thêm website chỉ bằng tên và đường dẫn, không bắt buộc nhập tên truyện kiểm thử.",
+      "Tự mở danh mục sau khi lưu, tránh trùng tên miền, hiển thị trạng thái nguồn.",
+      "Chuyển kiểm thử từ khóa, URL truyện và chương mẫu sang phần nâng cao."
+    ]
+  },
+  "53": {
+    "version": "1.5.3",
+    "items": [
+      "Mở rộng quy tắc Legado theo tầng, chỉ mục dương/âm, trích xuất nhiều đoạn và XPath metadata.",
+      "Hỗ trợ thêm tùy chọn URL tĩnh dùng dấu nháy đơn.",
+      "Tải và phân tích ZIP VBook từ kho; chưa thực thi plugin.",
+      "Giữ nguyên từ điển và bộ máy dịch."
+    ]
+  },
+  "54": {
+    "version": "1.5.4",
+    "items": [
+      "Bổ sung bước đồng bộ nhật ký APK sang website sau khi xác minh phát hành trên hai máy chủ (cần cấu hình quyền GitHub).",
+      "Website hiển thị Version Code, SHA-256, trạng thái metadata hai máy chủ và cảnh báo sai khác.",
+      "Lưu lịch sử các bản được quan sát xác nhận; hiển thị thay đổi tích lũy khi bỏ qua bản trung gian.",
+      "Giữ nguyên từ điển, bộ máy dịch và các chức năng nguồn truyện của 1.5.3."
+    ]
+  },
+  "55": {
+    "version": "1.5.5",
+    "items": [
+      "Tự động yêu cầu một lần triển khai website mới nếu Workflow đồng bộ thất bại; không lặp vô hạn.",
+      "Giữ lần triển khai đang chạy, ghi rõ trạng thái thử lại và giữ đồng bộ mỗi giờ làm dự phòng.",
+      "Nếu cả hai máy chủ không trả metadata hợp lệ, không thay website đang hoạt động bằng dữ liệu rỗng.",
+      "Giữ cơ chế đồng bộ nhật ký khi Publish APK, giữ nguyên nguồn truyện, từ điển và bộ máy dịch."
+    ]
+  },
+  "212": {
+    "version": "1.6.72",
+    "items": [
+      "Bản ổn định: cập nhật chính thức Version Code 212, giữ Worker 211 và toàn bộ dữ liệu cũ.",
+      "Sáu model HachimiMT Offline, Convert Mượt 1.756 mẫu, quản lý dung lượng và dọn cache trùng khớp sau xác nhận.",
+      "Bản cập nhật gọn giữ model đã cài; bản Full Offline dành cho cài mới."
+    ]
+  },
+  "229": {
+    "version": "1.6.90",
+    "items": [
+      "Gỡ dịch Gemini trực tuyến, dịch nền Gemini, cầu nối API và tùy chọn Gemini. Giữ STV, VietPhrase, GGUF, HachimiMT, dữ liệu và checkpoint offline.",
+      "Ổn định chuyển chế độ dịch khi Gemini đã gỡ; tăng bảo vệ bộ đệm GGUF; giữ bản dịch, model, checkpoint, tài khoản, Worker 211 và dữ liệu cũ. Bản cập nhật chính thức có chữ ký cũ; Full Offline là gói riêng. Tải truyện theo tác vụ hiện tại, giữ tiến độ đã lưu kể cả khi hoàn tất và khôi phục đúng truyện; thử lại hoàn tất R2 khi lỗi tạm thời."
+    ]
+  },
+  "267": {
+    "version": "1.7.28",
+    "items": [
+      "TWKAN: danh mục còn liên kết tiếp theo thì nút Tải Thêm Truyện/Trang Sau bấm được và nạp tiếp trang sau, không còn mờ đứng ở 12 truyện; nạp tiếp theo thể loại cũng không dừng sớm.",
+      "Ảnh bìa và bổ sung thông tin (enrich) bị chặn 403 không còn khóa danh mục TWKAN/69shuba; nạp danh mục tự gỡ khóa tạm và đi qua phiên xác minh đã lưu.",
+      "Popup phần thưởng đột phá Tu Vi không còn bật lại khi vào app; chỉ hiện một lần khi vừa đọc/nghe đủ và đột phá thật trong phiên đó.",
+      "Tinh gọn Nguồn Truyện: gom công cụ nguồn, nút Mở Nguồn Trong Trình Duyệt luôn hiện, giữ nguyên nguồn đã lưu và dữ liệu cũ.",
+      "Nguồn Web Truyện Chữ có sẵn trong nhóm Tiếng Việt, mục lục nạp qua API JSON, không cần đăng nhập/CAPTCHA."
+    ]
+  },
+  "268": {
+    "version": "1.7.29",
+    "items": [
+      "Xuất TXT/EPUB chọn được Bản gốc hoặc Bản dịch QT, STV, model offline; QT và STV dịch luôn khi xuất, không cần dịch trước.",
+      "Model offline chỉ xuất chương đã dịch và báo rõ chương còn thiếu, không lẫn bản gốc.",
+      "Sửa Bàn Sơn Nhân chỉ nạp 7 chương xem trước: nay nạp mục lục đầy đủ từ trang catalog, sách cũ tự nạp lại."
+    ]
+  },
+  "269": {
+    "version": "1.7.30",
+    "items": [
+      "Thêm model dịch offline QT Nhẹ (Hachimi2-30-QT, khoảng 38 MB) nhẹ và nhanh, giữ nguyên 4 model cũ.",
+      "Mỗi model dịch offline có ghi chú ngắn: thể loại hợp, điểm mạnh/yếu, dung lượng và tốc độ.",
+      "Đổi tên VietPhrase thành QT và bổ sung 556 mục từ điển: tên ngoại lai, thành ngữ, thuật ngữ thể loại."
+    ]
+  }
+}
