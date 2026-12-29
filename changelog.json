@@ -146,5 +146,12 @@
       "Thêm chủ đề Nguyệt Thỏ Thư Trai sáng/tối đúng mẫu: kệ sách gỗ hồng/tím, trình đọc tranh thỏ trăng non, icon APK thỏ trắng ôm sách.",
       "Icon và trang trí viền áp theo đúng từng chủ đề cho khung truyện, nguồn truyện, thanh tab, Cài Đặt, Tu Luyện, Đàm Đạo và trình đọc, bền sau thoát/vào lại."
     ]
+  },
+  "274": {
+    "version": "1.7.35",
+    "items": [
+      "Sửa triệt để Quay Lại, phím Back và Trước/Sau khi đọc truyện: thoát trình đọc ngay cả khi lớp phủ chặn chạm hoặc chuyển chương bị kẹt.",
+      "Giữ nguyên chủ đề Nguyệt Thỏ Thư Trai và icon/viền đúng từng chủ đề toàn app."
+    ]
   }
 }
