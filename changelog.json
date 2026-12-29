@@ -138,5 +138,13 @@
       "Icon thanh tab, Cài Đặt, logo và khung truyện đổi theo chủ đề và giữ nguyên sau khi thoát/vào lại.",
       "Thêm chế độ Kệ Sách: bìa đứng trên kệ gỗ, truyện không bìa hiện gáy sách dọc, mục Đọc Tiếp/Sắp Xong/Đọc Dở."
     ]
+  },
+  "273": {
+    "version": "1.7.34",
+    "items": [
+      "Sửa nút Quay Lại và phím Back khi đọc truyện; Đàm Đạo không còn hiện lạc sang Tu Luyện và Cài Đặt.",
+      "Thêm chủ đề Nguyệt Thỏ Thư Trai sáng/tối đúng mẫu: kệ sách gỗ hồng/tím, trình đọc tranh thỏ trăng non, icon APK thỏ trắng ôm sách.",
+      "Icon và trang trí viền áp theo đúng từng chủ đề cho khung truyện, nguồn truyện, thanh tab, Cài Đặt, Tu Luyện, Đàm Đạo và trình đọc, bền sau thoát/vào lại."
+    ]
   }
 }
