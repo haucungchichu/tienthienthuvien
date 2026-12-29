@@ -122,5 +122,13 @@
       "Xem trước chủ đề rồi áp dụng cho cả ứng dụng và trình đọc, chỉ ứng dụng, hoặc chỉ trình đọc.",
       "Đổi được icon APK ngoài màn hình chính theo chủ đề đã chọn; chưa chọn thì giao diện mặc định giữ nguyên."
     ]
+  },
+  "271": {
+    "version": "1.7.32",
+    "items": [
+      "Sửa cả 3 chủ đề Đào Hoa Nguyên Ký, Trúc Lâm Gấu Trúc, Đêm Tím Tiên Cảnh giống mẫu hơn: họa tiết nền, khung truyện, thanh tab và trình đọc riêng từng chủ đề.",
+      "Thêm nhập chủ đề bằng file ZIP chứa skin.json và ảnh xem trước ứng dụng/trình đọc; áp cả hai, chỉ ứng dụng hoặc chỉ trình đọc, xóa được chủ đề đã nhập.",
+      "Chọn được chế độ Sáng / Tối / Theo máy cho chủ đề; icon trong app gồm thanh tab, Cài Đặt, logo và khung truyện đổi theo chủ đề."
+    ]
   }
 }
