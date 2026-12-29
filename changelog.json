@@ -130,5 +130,13 @@
       "Thêm nhập chủ đề bằng file ZIP chứa skin.json và ảnh xem trước ứng dụng/trình đọc; áp cả hai, chỉ ứng dụng hoặc chỉ trình đọc, xóa được chủ đề đã nhập.",
       "Chọn được chế độ Sáng / Tối / Theo máy cho chủ đề; icon trong app gồm thanh tab, Cài Đặt, logo và khung truyện đổi theo chủ đề."
     ]
+  },
+  "272": {
+    "version": "1.7.33",
+    "items": [
+      "Sửa nền và khung truyện của 3 chủ đề Đào Hoa Nguyên Ký, Trúc Lâm Gấu Trúc, Đêm Tím Tiên Cảnh giống mẫu hơn, sáng/tối dễ đọc.",
+      "Icon thanh tab, Cài Đặt, logo và khung truyện đổi theo chủ đề và giữ nguyên sau khi thoát/vào lại.",
+      "Thêm chế độ Kệ Sách: bìa đứng trên kệ gỗ, truyện không bìa hiện gáy sách dọc, mục Đọc Tiếp/Sắp Xong/Đọc Dở."
+    ]
   }
 }
