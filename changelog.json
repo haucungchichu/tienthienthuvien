@@ -161,5 +161,13 @@
       "Nhập chủ đề Legado (readConfig.json) kèm font: nền, màu sáng/tối, gạch chân và tô sáng trình đọc; gói Tự Nhiên nhập được, xóa chủ đề xóa cả font/ảnh.",
       "Giữ nguyên chủ đề Nguyệt Thỏ Thư Trai, Kệ Sách và icon/viền đúng từng chủ đề toàn app."
     ]
+  },
+  "276": {
+    "version": "1.7.37",
+    "items": [
+      "Sửa nút Quay Lại lớp trên cùng và Back Android thoát trình đọc thật, Trước/Sau không kẹt chuyển chương.",
+      "Xem trước chủ đề Legado Tự Nhiên hiện đủ mô phỏng ứng dụng và trình đọc với nền trăng sao, font, khung, icon và sáng/tối.",
+      "Giữ nguyên chủ đề, Kệ Sách, sách, tiến độ, nguồn và mọi chức năng còn lại."
+    ]
   }
 }
