@@ -169,5 +169,13 @@
       "Xem trước chủ đề Legado Tự Nhiên hiện đủ mô phỏng ứng dụng và trình đọc với nền trăng sao, font, khung, icon và sáng/tối.",
       "Giữ nguyên chủ đề, Kệ Sách, sách, tiến độ, nguồn và mọi chức năng còn lại."
     ]
+  },
+  "277": {
+    "version": "1.7.38",
+    "items": [
+      "Sửa đường thoát trình đọc chạy độc lập ngay từ đầu trang: Quay Lại, Back Android và Trước/Sau phản ứng ngay, không bị vòng quét chủ đề làm nặng máy.",
+      "Khi đang đọc, các vòng quét chủ đề/kệ sách/icon giảm nhịp để chạm và nghe truyện mượt hơn.",
+      "Giữ nguyên chủ đề Tự Nhiên (Legado + font), Nguyệt Thỏ Thư Trai, Kệ Sách, sách, tiến độ, nguồn và mọi chức năng còn lại."
+    ]
   }
 }
