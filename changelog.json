@@ -153,5 +153,13 @@
       "Sửa triệt để Quay Lại, phím Back và Trước/Sau khi đọc truyện: thoát trình đọc ngay cả khi lớp phủ chặn chạm hoặc chuyển chương bị kẹt.",
       "Giữ nguyên chủ đề Nguyệt Thỏ Thư Trai và icon/viền đúng từng chủ đề toàn app."
     ]
+  },
+  "275": {
+    "version": "1.7.36",
+    "items": [
+      "Sửa gốc lỗi không quay lại được khi đọc: Back ưu tiên thoát trình đọc, Đàm Đạo không còn kẹt chặn đường thoát, Quay Lại/Trước/Sau chạm là ăn ngay.",
+      "Nhập chủ đề Legado (readConfig.json) kèm font: nền, màu sáng/tối, gạch chân và tô sáng trình đọc; gói Tự Nhiên nhập được, xóa chủ đề xóa cả font/ảnh.",
+      "Giữ nguyên chủ đề Nguyệt Thỏ Thư Trai, Kệ Sách và icon/viền đúng từng chủ đề toàn app."
+    ]
   }
 }
